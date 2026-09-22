@@ -7,15 +7,15 @@
   if (!document.querySelector('link[data-bp-elite-v3]')) {
     const style = document.createElement('link');
     style.rel = 'stylesheet';
-    style.href = 'assets/elite-polish-v3.css?v=20260914-r1';
+    style.href = 'assets/elite-polish-v3.css?v=20260922-r2';
     style.dataset.bpEliteV3 = 'true';
     document.head.appendChild(style);
   }
 
   const platformMark = key => {
     const marks = {
-      qbo: `<span class="bp3-platform-mark qbo" aria-hidden="true"><span class="bp3-qbo-word">QBO</span><i></i></span>`,
-      xero: `<span class="bp3-platform-mark xero" aria-hidden="true"><span class="bp3-xero-ring">X</span><span class="bp3-xero-mini">xero</span></span>`,
+      qbo: `<span class="bp3-platform-mark qbo brand-image" aria-hidden="true"><span class="bp3-brand-crop qbo"><img src="assets/quickbooks-logo-attached.png" alt=""></span></span>`,
+      xero: `<span class="bp3-platform-mark xero brand-image" aria-hidden="true"><img src="assets/xero-wordmark-blue.svg" alt=""></span>`,
       excel: `<span class="bp3-platform-mark excel" aria-hidden="true"><svg viewBox="0 0 42 42"><rect x="9" y="8" width="25" height="26" rx="4"/><path d="M9 17h25M9 25h25M18 8v26M26 8v26"/><path class="accent" d="M6 14h14v15H6z"/><path class="x" d="M9.5 18l7 8M16.5 18l-7 8"/></svg></span>`,
       powerbi: `<span class="bp3-platform-mark powerbi" aria-hidden="true"><svg viewBox="0 0 42 42"><rect x="7" y="25" width="5" height="10" rx="2"/><rect x="15" y="19" width="5" height="16" rx="2"/><rect x="23" y="13" width="5" height="22" rx="2"/><rect x="31" y="7" width="5" height="28" rx="2"/></svg></span>`,
       other: `<span class="bp3-platform-mark other" aria-hidden="true"><svg viewBox="0 0 42 42"><circle cx="13" cy="21" r="5"/><circle cx="29" cy="13" r="5"/><circle cx="29" cy="29" r="5"/><path d="M17 19l8-4M17 23l8 4"/></svg></span>`
@@ -151,6 +151,119 @@
     });
   };
 
+  const makeEngagementPatterns = () => {
+    if (q('#engagement-patterns')) return;
+    const anchor = q('.bp2-market-proof') || q('#audiences');
+    if (!anchor) return;
+
+    const scenarios = [
+      {
+        market: 'United States',
+        audience: 'CPA / accounting firms',
+        marks: platformMark('qbo') + platformMark('excel'),
+        title: 'Recurring close capacity without surrendering reviewer control.',
+        items: ['QuickBooks Online bookkeeping and reconciliations', 'Excel-based schedules and review packs', 'Open-items and reviewer-query tracking']
+      },
+      {
+        market: 'United Kingdom',
+        audience: 'Accountancy practices',
+        marks: platformMark('xero') + platformMark('excel'),
+        title: 'Practice support that arrives structured for review.',
+        items: ['Xero bookkeeping and bank reconciliation support', 'Working papers and balance-sheet schedules', 'Tax / VAT source-data preparation for the responsible professional']
+      },
+      {
+        market: 'Singapore',
+        audience: 'Accounting firms',
+        marks: platformMark('xero') + platformMark('excel'),
+        title: 'Cloud accounting support with clear GST source-data boundaries.',
+        items: ['Xero-oriented bookkeeping and month-end preparation', 'Reconciliations and supporting schedules', 'GST source-data support without implying filing authority']
+      },
+      {
+        market: 'Growing businesses',
+        audience: 'Finance teams',
+        marks: platformMark('qbo') + platformMark('powerbi'),
+        title: 'Additional execution capacity before permanent headcount is justified.',
+        items: ['Recurring bookkeeping and close support', 'AP / AR and exception visibility', 'Management-reporting support where scope permits']
+      }
+    ];
+
+    const section = document.createElement('section');
+    section.className = 'section bp4-scenarios';
+    section.id = 'engagement-patterns';
+    section.innerHTML = `
+      <div class="container bp4-scenarios-head bp-reveal">
+        <div>
+          <p class="eyebrow">Illustrative engagement patterns</p>
+          <h2>Different markets. The same controlled handoff discipline.</h2>
+        </div>
+        <p>These are example operating patterns—not client case studies, testimonials or promised outcomes. They show how BluePeak's preparation layer can fit into different review environments.</p>
+      </div>
+      <div class="container bp4-scenario-grid">
+        ${scenarios.map((scenario, index) => `
+          <article class="bp4-scenario-card bp-reveal">
+            <div class="bp4-scenario-top">
+              <span class="bp4-market-index">0${index + 1}</span>
+              <div class="bp4-scenario-marks">${scenario.marks}</div>
+            </div>
+            <span class="bp4-market">${scenario.market}</span>
+            <small>${scenario.audience}</small>
+            <h3>${scenario.title}</h3>
+            <ul>${scenario.items.map(item => `<li><i>✓</i><span>${item}</span></li>`).join('')}</ul>
+            <a href="#contact">Discuss this workflow <span aria-hidden="true">↗</span></a>
+          </article>`).join('')}
+      </div>
+      <div class="container bp4-scenario-note bp-reveal">
+        <span>CONTROL PRINCIPLE</span>
+        <strong>Execution can move. Professional judgement, client ownership and regulated authority remain where they belong.</strong>
+      </div>`;
+    anchor.insertAdjacentElement('afterend', section);
+  };
+
+  const makeTrustProof = () => {
+    if (q('#trust-proof')) return;
+    const pricing = q('#pricing');
+    if (!pricing) return;
+
+    const section = document.createElement('section');
+    section.className = 'section bp4-trust-section';
+    section.id = 'trust-proof';
+    section.innerHTML = `
+      <div class="container bp4-trust-head bp-reveal">
+        <div>
+          <p class="eyebrow">Evidence before promises</p>
+          <h2>Verify the people, credential, boundaries and privacy approach before you engage.</h2>
+        </div>
+        <p>High-trust professional services should make important facts easy to inspect. BluePeak avoids manufactured social proof and instead surfaces the information a careful buyer can actually verify.</p>
+      </div>
+      <div class="container bp4-trust-grid">
+        <a class="bp4-trust-card bp-reveal" href="about.html">
+          <span>01 · PEOPLE</span>
+          <strong>Named Chartered Accountant leadership</strong>
+          <p>See the professionals behind the delivery model, their roles and the operating principles used for client work.</p>
+          <em>Meet the team ↗</em>
+        </a>
+        <a class="bp4-trust-card bp-reveal" href="xero-certified.html">
+          <span>02 · CREDENTIAL</span>
+          <strong>Xero L1 Certified Associate</strong>
+          <p>Review the stated credential and how BluePeak positions its relevance without extending its scope.</p>
+          <em>View credential ↗</em>
+        </a>
+        <a class="bp4-trust-card bp-reveal" href="terms.html">
+          <span>03 · BOUNDARIES</span>
+          <strong>Professional responsibilities stated clearly</strong>
+          <p>Understand the distinction between preparation support and regulated judgement, filing or statutory sign-off.</p>
+          <em>Read boundaries ↗</em>
+        </a>
+        <a class="bp4-trust-card bp-reveal" href="privacy.html">
+          <span>04 · PRIVACY</span>
+          <strong>Defined website and information-handling expectations</strong>
+          <p>Review the privacy notice and the website's current handling model before sharing engagement information.</p>
+          <em>Review privacy ↗</em>
+        </a>
+      </div>`;
+    pricing.insertAdjacentElement('beforebegin', section);
+  };
+
   const makePracticeNotes = () => {
     if (q('#practice-notes')) return;
     const contact = q('#contact');
@@ -220,8 +333,10 @@
     decorateFounderTools();
     makePlatformPicker();
     decorateMarketProof();
+    makeEngagementPatterns();
     decorateServiceCards();
     makePracticeNotes();
+    makeTrustProof();
     improveSoftwareLegal();
     reveal();
   };

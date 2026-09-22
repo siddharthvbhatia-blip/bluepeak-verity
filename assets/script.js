@@ -68,7 +68,7 @@
       return;
     }
     const eliteV3 = document.createElement('script');
-    eliteV3.src = 'assets/elite-polish-v3.js?v=20260914-r1';
+    eliteV3.src = 'assets/elite-polish-v3.js?v=20260922-r2';
     eliteV3.async = false;
     eliteV3.dataset.bpEliteV3 = 'true';
     eliteV3.addEventListener('load', loadPlatformBranding, { once: true });

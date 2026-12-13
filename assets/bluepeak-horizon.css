@@ -8,3 +8,31 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.motion{display:none!important}}
 
 .button:disabled{opacity:.58;cursor:not-allowed;transform:none}
+
+/* Champagne and navy refinement — 13 December 2026.
+   Retains all existing page content, routes and interaction behavior. */
+:root{--ink:#0D2237;--champagne:#DFC18B;--champagne-dark:#755323;--on-ink:#E7EEF7}
+body .topbar,body .footer,body .contact,body .compact-cta{background:var(--ink)}
+body .navlinks a:not(.button):hover,body .footer-links a:hover{color:var(--champagne)}
+body .nav .button,body .contact .button.primary,body .compact-cta .button.primary{background:var(--champagne);color:var(--ink);border-color:var(--champagne)}
+body .nav .button:hover,body .contact .button.primary:hover,body .compact-cta .button.primary:hover{background:#F4D9A7;color:var(--ink)}
+body .section .eyebrow,body .page-hero .eyebrow{color:var(--champagne-dark)}
+body .eyebrow::before{background:var(--champagne)}
+body .contact .eyebrow,body .compact-cta .eyebrow,body .footer-brand p{color:var(--champagne)}
+body .bp-ripple-hero{display:grid;align-items:center;min-height:clamp(630px,80svh,820px);padding:clamp(85px,10vh,125px) 0!important;background:var(--ink)!important}
+body .bp-ripple-hero .hero-copy{max-width:1040px;width:calc(100% - 48px);margin-inline:auto;text-align:center}
+body .bp-ripple-hero .eyebrow{color:var(--champagne);font-size:clamp(11px,1.2vw,14px);letter-spacing:.13em}
+body .bp-ripple-hero h1{color:#FFFFFF;font-size:clamp(43px,5.8vw,79px);font-weight:760;line-height:1.09;letter-spacing:-.045em;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+body .bp-ripple-hero h1 span{color:#FFFFFF}
+body .bp-ripple-hero .lead{color:var(--on-ink);max-width:730px;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+body .bp-ripple-hero .hero-benefits,body .bp-ripple-hero .hero-benefits span::before{color:var(--champagne)}
+body .bp-ripple-hero .button.primary{background:var(--champagne);border-color:var(--champagne);color:var(--ink)}
+body .bp-ripple-hero .button.primary:hover{background:#F4D9A7;color:var(--ink)}
+body .bp-ripple-hero .button.outline{color:#FFFFFF;border-color:rgba(255,255,255,.65);background:rgba(13,34,55,.22)}
+body .bp-ripple-hero .button.outline:hover{background:rgba(255,255,255,.13)}
+body .bp-ripple-hero .bp-ripple-media{background:var(--ink)}
+body .bp-ripple-hero .bp-ripple-media::after{background:linear-gradient(180deg,rgba(13,34,55,.88),rgba(13,34,55,.65) 43%,rgba(13,34,55,.48) 70%,rgba(13,34,55,.87));}
+body .bp-ripple-hero .bp-ripple-media video,body .bp-ripple-hero .bp-ripple-media picture img{object-position:center;filter:saturate(.78)}
+body .bp-ripple-hero .bp-ripple-pause{background:rgba(13,34,55,.88);color:var(--on-ink);border-color:rgba(255,255,255,.48)}
+@media(max-width:820px){body .bp-ripple-hero{min-height:clamp(600px,82svh,780px);padding:80px 0!important}body .bp-ripple-hero .hero-copy{width:calc(100% - 36px)}body .bp-ripple-hero h1{font-size:clamp(36px,8.5vw,60px)}body .bp-ripple-hero .bp-ripple-media::after{background:linear-gradient(180deg,rgba(13,34,55,.92),rgba(13,34,55,.72) 55%,rgba(13,34,55,.65) 80%,rgba(13,34,55,.9))}}
+@media(max-width:460px){body .bp-ripple-hero h1{font-size:clamp(32px,8.4vw,40px)}body .bp-ripple-hero .hero-copy{width:calc(100% - 30px)}}

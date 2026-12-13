@@ -26,7 +26,12 @@ jobs:
           set -euo pipefail
           node --check assets/bluepeak-site.js
           node --check assets/bluepeak-horizon.js
+          node --check assets/ripple.js
           python3 scripts/validate-horizon.py
+          test "$(git hash-object 'assets/BluePeak_Verity_Hero_Desktop.mp4')" = '31bcb86868b18ad37db7f520d9c15b1c30c64b3b'
+          test "$(git hash-object 'assets/BluePeak_Verity_Hero_Mobile.mp4')" = '7b94ed807b007934e7643d6db7cf761483e5575c'
+          test "$(git hash-object 'assets/BluePeak_Verity_Hero_Poster.webp')" = '405d4ff63c43375509eb671fddb4851320a64382'
+          test "$(git hash-object 'assets/BluePeak_Verity_Hero_Mobile_Poster.webp')" = '7e7d83e42f118b0e27ec326c1a8bb53ea812cf24'
           for file in assets/logo.svg assets/founder-original-attached.jpg assets/pooja-manawat.jpg sitemap.xml robots.txt 1bccfdc0f1b230fd5f58cedc65708b5b.txt; do
             test -s "$file"
           done
@@ -82,6 +87,7 @@ jobs:
               if ! curl --fail --silent --show-error --location --max-time 30 --output "$temp" "https://bluepeakverity.com/${path}?verify=${GITHUB_SHA}-${attempt}" || ! grep -Fq 'data-design="20261213-horizon-r1"' "$temp"; then
                 passed=0
               fi
+              if [[ -z "$path" ]] && ! grep -Fq 'data-hero="precision-r1"' "$temp"; then passed=0; fi
               rm -f "$temp"
             done
             if [[ "$passed" -eq 1 ]]; then ok=1; break; fi
@@ -91,6 +97,30 @@ jobs:
           for path in assets/bluepeak-horizon.css assets/bluepeak-site.js assets/bluepeak-horizon.js assets/founder-original-attached.jpg assets/pooja-manawat.jpg assets/logo.svg; do
             curl --fail --silent --show-error --location --max-time 30 --output /dev/null "https://bluepeakverity.com/${path}?v=20261213-horizon-r1"
           done
+
+          for path in assets/ripple.css assets/ripple.js; do
+            curl --fail --silent --show-error --location --max-time 30 --output /dev/null "https://bluepeakverity.com/${path}?v=precision-r1"
+          done
+          temp=$(mktemp)
+          curl --fail --silent --show-error --location --retry 3 --max-time 60 --output "$temp" "https://bluepeakverity.com/assets/BluePeak_Verity_Hero_Desktop.mp4?v=precision-r1"
+          test "$(git hash-object "$temp")" = "31bcb86868b18ad37db7f520d9c15b1c30c64b3b"
+          rm -f "$temp"
+          echo "Verified live assets/BluePeak_Verity_Hero_Desktop.mp4"
+          temp=$(mktemp)
+          curl --fail --silent --show-error --location --retry 3 --max-time 60 --output "$temp" "https://bluepeakverity.com/assets/BluePeak_Verity_Hero_Mobile.mp4?v=precision-r1"
+          test "$(git hash-object "$temp")" = "7b94ed807b007934e7643d6db7cf761483e5575c"
+          rm -f "$temp"
+          echo "Verified live assets/BluePeak_Verity_Hero_Mobile.mp4"
+          temp=$(mktemp)
+          curl --fail --silent --show-error --location --retry 3 --max-time 60 --output "$temp" "https://bluepeakverity.com/assets/BluePeak_Verity_Hero_Poster.webp?v=precision-r1"
+          test "$(git hash-object "$temp")" = "405d4ff63c43375509eb671fddb4851320a64382"
+          rm -f "$temp"
+          echo "Verified live assets/BluePeak_Verity_Hero_Poster.webp"
+          temp=$(mktemp)
+          curl --fail --silent --show-error --location --retry 3 --max-time 60 --output "$temp" "https://bluepeakverity.com/assets/BluePeak_Verity_Hero_Mobile_Poster.webp?v=precision-r1"
+          test "$(git hash-object "$temp")" = "7e7d83e42f118b0e27ec326c1a8bb53ea812cf24"
+          rm -f "$temp"
+          echo "Verified live assets/BluePeak_Verity_Hero_Mobile_Poster.webp"
 
       - name: Notify IndexNow of public URLs
         shell: bash

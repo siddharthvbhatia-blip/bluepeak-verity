@@ -31,7 +31,7 @@ jobs:
       - name: Validate required site files
         run: |
           set -euo pipefail
-          for file in index.html about.html xero-certified.html privacy.html terms.html 404.html robots.txt sitemap.xml assets/styles.css assets/script.js assets/logo.svg assets/favicon.svg assets/og-card.svg assets/founder-original-attached.jpg assets/brand-correction.js assets/brand-correction.css assets/colorful-card-logos.js assets/colorful-card-logos.css 1bccfdc0f1b230fd5f58cedc65708b5b.txt; do
+          for file in index.html services.html pricing.html assets/pooja-manawat.jpg about.html xero-certified.html privacy.html terms.html 404.html robots.txt sitemap.xml assets/styles.css assets/script.js assets/logo.svg assets/favicon.svg assets/og-card.svg assets/founder-original-attached.jpg assets/brand-correction.js assets/brand-correction.css assets/colorful-card-logos.js assets/colorful-card-logos.css 1bccfdc0f1b230fd5f58cedc65708b5b.txt; do
             test -s "$file" || { echo "Missing required file: $file"; exit 1; }
           done
           ! grep -R "github.io/itrdesk/bluepeak-verity" --include='*.html' --include='*.xml' --include='*.txt' .
@@ -55,7 +55,8 @@ jobs:
           while IFS= read -r -d '' file; do
             sed -i -E "s#assets/script\\.js\\?v=[^\"]+#assets/script.js?v=${VERSION}#g" "$file"
           done < <(find . -maxdepth 1 -name '*.html' -print0)
-          grep -F "assets/script.js?v=${VERSION}" index.html
+          grep -F 'id="bp-terrain"' index.html
+          grep -F "assets/script.js?v=${VERSION}" services.html
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -85,31 +86,32 @@ jobs:
               --max-time 30 --output /dev/null "${url}"
           done
 
-          echo "Verifying fresh homepage and contextual-card assets"
+          echo "Verifying redesigned homepage and dedicated pages"
           ok=0
           for attempt in $(seq 1 18); do
             HOME_TMP=$(mktemp)
-            SCRIPT_TMP=$(mktemp)
-            CARDS_TMP=$(mktemp)
+            SERVICES_TMP=$(mktemp)
+            PRICING_TMP=$(mktemp)
             if curl --fail --silent --show-error --location --max-time 30 \
                  --output "$HOME_TMP" "https://bluepeakverity.com/?verify=${GITHUB_SHA}-${attempt}" \
-              && grep -Fq 'assets/script.js?v=20260915-contextual-r4' "$HOME_TMP" \
+              && grep -Fq 'id="bp-terrain"' "$HOME_TMP" \
+              && grep -Fq "Build your business.<span>We'll handle the numbers.</span>" "$HOME_TMP" \
+              && grep -Fq 'id="enquiry"' "$HOME_TMP" \
               && curl --fail --silent --show-error --location --max-time 30 \
-                 --output "$SCRIPT_TMP" "https://bluepeakverity.com/assets/script.js?v=20260915-contextual-r4-${attempt}" \
-              && grep -Fq 'assets/colorful-card-logos.js?v=20260915-r2' "$SCRIPT_TMP" \
+                 --output "$SERVICES_TMP" "https://bluepeakverity.com/services.html?verify=${GITHUB_SHA}-${attempt}" \
+              && grep -Fq 'Accounting capacity, built around your workflow.' "$SERVICES_TMP" \
               && curl --fail --silent --show-error --location --max-time 30 \
-                 --output "$CARDS_TMP" "https://bluepeakverity.com/assets/colorful-card-logos.js?v=20260915-r2-${attempt}" \
-              && grep -Fq "card.querySelectorAll('.bp3-service-icon, .bpv-card-visual, .bpv-tool-row, .bpv-brand-chip').forEach(node => node.remove());" "$CARDS_TMP" \
-              && ! grep -Fq 'makeToolChip' "$CARDS_TMP"; then
+                 --output "$PRICING_TMP" "https://bluepeakverity.com/pricing.html?verify=${GITHUB_SHA}-${attempt}" \
+              && grep -Fq 'Start with the scope. Choose the right capacity.' "$PRICING_TMP"; then
               ok=1
-              rm -f "$HOME_TMP" "$SCRIPT_TMP" "$CARDS_TMP"
+              rm -f "$HOME_TMP" "$SERVICES_TMP" "$PRICING_TMP"
               break
             fi
-            rm -f "$HOME_TMP" "$SCRIPT_TMP" "$CARDS_TMP"
+            rm -f "$HOME_TMP" "$SERVICES_TMP" "$PRICING_TMP"
             echo "Frontend still propagating; retry ${attempt}/18"
             sleep 5
           done
-          test "$ok" -eq 1 || { echo "Corrected contextual-card frontend is not visible on custom domain"; exit 1; }
+          test "$ok" -eq 1 || { echo "Redesigned homepage or dedicated pages are not visible on custom domain"; exit 1; }
 
       - name: Notify IndexNow of public URLs
         shell: bash
@@ -123,6 +125,8 @@ jobs:
             "keyLocation": "https://bluepeakverity.com/${KEY}.txt",
             "urlList": [
               "https://bluepeakverity.com/",
+              "https://bluepeakverity.com/services.html",
+              "https://bluepeakverity.com/pricing.html",
               "https://bluepeakverity.com/about.html",
               "https://bluepeakverity.com/xero-certified.html",
               "https://bluepeakverity.com/privacy.html",

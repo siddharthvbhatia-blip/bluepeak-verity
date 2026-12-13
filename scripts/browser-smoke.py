@@ -2,7 +2,7 @@
 import functools, http.server, pathlib, shutil, threading
 from playwright.sync_api import sync_playwright
 root=pathlib.Path.cwd()
-assert all((root/'assets'/f).is_file() for f in ('BluePeak_Verity_Water_Hero.mp4','BluePeak_Verity_Water_Mobile.mp4','BluePeak_Verity_Water_Poster.webp'))
+assert all((root/'assets'/f).is_file() for f in ('BluePeak_Verity_Water_Lite_Desktop.mp4','BluePeak_Verity_Water_Lite_Mobile.mp4','BluePeak_Verity_Water_Poster.webp'))
 browser=next((shutil.which(n) for n in ('google-chrome','google-chrome-stable','chromium','chromium-browser') if shutil.which(n)),None)
 if not browser:raise SystemExit('Browser unavailable')
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -17,6 +17,9 @@ with sync_playwright() as pw:
   p=b.new_page(viewport={'width':w,'height':h},reduced_motion='reduce' if reduce else 'no-preference')
   errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
   p.goto(url+path,wait_until='load')
+  if path=='index.html':
+   assert p.locator('#hero-title').is_visible()
+   assert p.locator('.hero .button.primary').is_visible()
   p.evaluate('''async()=>{await Promise.all([...document.images].map(i=>i.decode().catch(()=>null)))}''')
   if path=='index.html':
    if reduce:
@@ -27,8 +30,8 @@ with sync_playwright() as pw:
     except Exception:
      print(p.locator('video').evaluate("(v)=>({src:v.currentSrc,ready:v.readyState,paused:v.paused,time:v.currentTime,error:v.error?.message})"),flush=True);raise
     q=p.locator('video').evaluate("(v)=>({width:v.videoWidth,height:v.videoHeight,duration:v.duration,loop:v.loop,muted:v.muted,inline:v.playsInline})")
-    assert q['width']==(720 if w<=820 else 1920) and abs(q['duration']-15)<.2 and q['loop'] and q['muted'] and q['inline'],q
-    assert p.locator('video').evaluate("v=>v.currentSrc.includes('BluePeak_Verity_Water_')"),'Wrong video source'
+    assert q['width']==(640 if w<=820 else 1280) and abs(q['duration']-15)<.2 and q['loop'] and q['muted'] and q['inline'],q
+    assert p.locator('video').evaluate("v=>v.currentSrc.startsWith('blob:') && v.dataset.activeSource.includes('BluePeak_Verity_Water_Lite_')"),'Wrong video source'
     p.locator('.bp-ripple-pause').click();assert p.locator('video').evaluate('(v)=>v.paused')
     p.locator('.bp-ripple-pause').click();p.wait_for_function("()=>!document.querySelector('video').paused")
     p.evaluate('window.scrollTo(0,0)')
@@ -42,5 +45,21 @@ with sync_playwright() as pw:
   assert p.evaluate("()=>getComputedStyle(document.documentElement).getPropertyValue('--navy').trim()==='#0B2F5B'")
   assert not errors,errors
   print(f'PASS {path} {w}x{h} reduced={reduce}',flush=True);p.close()
+ # Emulate a constrained mobile network and verify foreground controls remain responsive.
+ p=b.new_page(viewport={'width':390,'height':844})
+ session=p.context.new_cdp_session(p)
+ session.send('Network.enable')
+ session.send('Network.emulateNetworkConditions',{'offline':False,'latency':150,'downloadThroughput':150000,'uploadThroughput':75000,'connectionType':'cellular3g'})
+ p.goto(url+'index.html',wait_until='domcontentloaded')
+ assert p.locator('#hero-title').is_visible()
+ p.locator('.menu').click(timeout=5000)
+ assert p.locator('.menu').get_attribute('aria-expanded')=='true'
+ p.locator('.menu').click()
+ p.wait_for_function("()=>{const v=document.querySelector('video');return v.currentSrc.startsWith('blob:')&&!v.paused&&v.currentTime>.1}",timeout=25000)
+ t=p.locator('video').evaluate('v=>v.currentTime')
+ p.wait_for_timeout(1500)
+ assert p.locator('video').evaluate('v=>v.currentTime')>t+.7,'Video stalled on constrained connection'
+ p.close()
+ print('PASS constrained mobile: responsive menu and locally buffered video',flush=True)
  b.close()
 server.shutdown()

@@ -21,21 +21,16 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Validate JavaScript syntax
-        run: |
-          node --check assets/script.js
-          node --check assets/platform-branding.js
-          node --check assets/brand-correction.js
-          node --check assets/colorful-card-logos.js
-
-      - name: Validate required site files
+      - name: Validate shared design, syntax and internal links
         run: |
           set -euo pipefail
-          for file in index.html services.html pricing.html assets/pooja-manawat.jpg about.html xero-certified.html privacy.html terms.html 404.html robots.txt sitemap.xml assets/styles.css assets/script.js assets/logo.svg assets/favicon.svg assets/og-card.svg assets/founder-original-attached.jpg assets/brand-correction.js assets/brand-correction.css assets/colorful-card-logos.js assets/colorful-card-logos.css 1bccfdc0f1b230fd5f58cedc65708b5b.txt; do
-            test -s "$file" || { echo "Missing required file: $file"; exit 1; }
+          node --check assets/bluepeak-site.js
+          node --check assets/bluepeak-horizon.js
+          python3 scripts/validate-horizon.py
+          for file in assets/logo.svg assets/founder-original-attached.jpg assets/pooja-manawat.jpg sitemap.xml robots.txt 1bccfdc0f1b230fd5f58cedc65708b5b.txt; do
+            test -s "$file"
           done
-          ! grep -R "github.io/itrdesk/bluepeak-verity" --include='*.html' --include='*.xml' --include='*.txt' .
-          ! grep -R "siddharthvbhatia-blip.github.io/bluepeak-verity" --include='*.html' --include='*.xml' --include='*.txt' .
+          file assets/founder-original-attached.jpg assets/pooja-manawat.jpg
 
   deploy:
     environment:
@@ -46,17 +41,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Force fresh frontend asset versions
-        shell: bash
-        run: |
-          set -euo pipefail
-          VERSION="20260915-contextual-r4"
-          while IFS= read -r -d '' file; do
-            sed -i -E "s#assets/script\\.js\\?v=[^\"]+#assets/script.js?v=${VERSION}#g" "$file"
-          done < <(find . -maxdepth 1 -name '*.html' -print0)
-          grep -F 'id="bp-terrain"' index.html
-          grep -F "assets/script.js?v=${VERSION}" services.html
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -86,32 +70,24 @@ jobs:
               --max-time 30 --output /dev/null "${url}"
           done
 
-          echo "Verifying redesigned homepage and dedicated pages"
+          echo "Verifying the shared redesign, pages, portraits and animation on the custom domain"
           ok=0
           for attempt in $(seq 1 18); do
-            HOME_TMP=$(mktemp)
-            SERVICES_TMP=$(mktemp)
-            PRICING_TMP=$(mktemp)
-            if curl --fail --silent --show-error --location --max-time 30 \
-                 --output "$HOME_TMP" "https://bluepeakverity.com/?verify=${GITHUB_SHA}-${attempt}" \
-              && grep -Fq 'id="bp-terrain"' "$HOME_TMP" \
-              && grep -Fq "Build your business.<span>We'll handle the numbers.</span>" "$HOME_TMP" \
-              && grep -Fq 'id="enquiry"' "$HOME_TMP" \
-              && curl --fail --silent --show-error --location --max-time 30 \
-                 --output "$SERVICES_TMP" "https://bluepeakverity.com/services.html?verify=${GITHUB_SHA}-${attempt}" \
-              && grep -Fq 'Accounting capacity, built around your workflow.' "$SERVICES_TMP" \
-              && curl --fail --silent --show-error --location --max-time 30 \
-                 --output "$PRICING_TMP" "https://bluepeakverity.com/pricing.html?verify=${GITHUB_SHA}-${attempt}" \
-              && grep -Fq 'Start with the scope. Choose the right capacity.' "$PRICING_TMP"; then
-              ok=1
-              rm -f "$HOME_TMP" "$SERVICES_TMP" "$PRICING_TMP"
-              break
-            fi
-            rm -f "$HOME_TMP" "$SERVICES_TMP" "$PRICING_TMP"
-            echo "Frontend still propagating; retry ${attempt}/18"
+            passed=1
+            for path in "" services.html pricing.html about.html singapore-accounting-firms.html xero-certified.html privacy.html terms.html; do
+              temp=$(mktemp)
+              if ! curl --fail --silent --show-error --location --max-time 30 --output "$temp" "https://bluepeakverity.com/${path}?verify=${GITHUB_SHA}-${attempt}" || ! grep -Fq 'data-design="20261213-horizon-r1"' "$temp"; then
+                passed=0
+              fi
+              rm -f "$temp"
+            done
+            if [[ "$passed" -eq 1 ]]; then ok=1; break; fi
             sleep 5
           done
-          test "$ok" -eq 1 || { echo "Redesigned homepage or dedicated pages are not visible on custom domain"; exit 1; }
+          test "$ok" -eq 1 || { echo "Redesign not yet visible on all pages"; exit 1; }
+          for path in assets/bluepeak-horizon.css assets/bluepeak-site.js assets/bluepeak-horizon.js assets/founder-original-attached.jpg assets/pooja-manawat.jpg assets/logo.svg; do
+            curl --fail --silent --show-error --location --max-time 30 --output /dev/null "https://bluepeakverity.com/${path}?v=20261213-horizon-r1"
+          done
 
       - name: Notify IndexNow of public URLs
         shell: bash

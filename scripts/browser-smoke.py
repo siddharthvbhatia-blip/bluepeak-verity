@@ -31,7 +31,7 @@ with sync_playwright() as pw:
      print(p.locator('video').evaluate("(v)=>({src:v.currentSrc,ready:v.readyState,paused:v.paused,time:v.currentTime,error:v.error?.message})"),flush=True);raise
     q=p.locator('video').evaluate("(v)=>({width:v.videoWidth,height:v.videoHeight,duration:v.duration,loop:v.loop,muted:v.muted,inline:v.playsInline})")
     assert q['width']==(640 if w<=820 else 1280) and abs(q['duration']-15)<.2 and q['loop'] and q['muted'] and q['inline'],q
-    assert p.locator('video').evaluate("v=>v.currentSrc.startsWith('blob:') && v.dataset.activeSource.includes('BluePeak_Verity_Water_Lite_')"),'Wrong video source'
+    assert p.locator('video').evaluate("v=>v.currentSrc.includes('BluePeak_Verity_Water_Lite_') && v.dataset.activeSource.includes('BluePeak_Verity_Water_Lite_')"),'Wrong video source'
     p.locator('.bp-ripple-pause').click();assert p.locator('video').evaluate('(v)=>v.paused')
     p.locator('.bp-ripple-pause').click();p.wait_for_function("()=>!document.querySelector('video').paused")
     p.evaluate('window.scrollTo(0,0)')
@@ -55,11 +55,22 @@ with sync_playwright() as pw:
  p.locator('.menu').click(timeout=5000)
  assert p.locator('.menu').get_attribute('aria-expanded')=='true'
  p.locator('.menu').click()
- p.wait_for_function("()=>{const v=document.querySelector('video');return v.currentSrc.startsWith('blob:')&&!v.paused&&v.currentTime>.1}",timeout=25000)
+ p.wait_for_function("()=>{const v=document.querySelector('video');return v.currentSrc.includes('BluePeak_Verity_Water_Lite_')&&!v.paused&&v.currentTime>.1}",timeout=25000)
  t=p.locator('video').evaluate('v=>v.currentTime')
  p.wait_for_timeout(1500)
  assert p.locator('video').evaluate('v=>v.currentTime')>t+.7,'Video stalled on constrained connection'
  p.close()
- print('PASS constrained mobile: responsive menu and locally buffered video',flush=True)
+ print('PASS constrained mobile: responsive menu and native video playback',flush=True)
+ # Simulate an autoplay rejection: a user must still be able to start motion.
+ p=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+ p.add_init_script("""(()=>{const original=HTMLMediaElement.prototype.play;let first=true;HTMLMediaElement.prototype.play=function(){if(first){first=false;return Promise.reject(new DOMException('Simulated autoplay blocked','NotAllowedError'));}return original.call(this);};})()""")
+ p.goto(url+'index.html',wait_until='load')
+ p.wait_for_function("()=>document.querySelector('video').getAttribute('src')!==null")
+ assert p.locator('.bp-ripple-pause').is_visible()
+ p.locator('.bp-ripple-pause').click()
+ p.wait_for_function("()=>{const v=document.querySelector('video');return !v.paused&&v.currentTime>.1}",timeout=20000)
+ assert p.locator('.bp-ripple-media').evaluate("el=>el.classList.contains('is-playing')")
+ p.close()
+ print('PASS mobile recovery after autoplay rejection',flush=True)
  b.close()
 server.shutdown()

@@ -103,7 +103,7 @@ jobs:
               if ! curl --fail --silent --show-error --location --max-time 30 --output "$temp" "https://bluepeakverity.com/${path}?verify=${GITHUB_SHA}-${attempt}" || ! grep -Fq 'data-design="20261213-horizon-r1"' "$temp"; then
                 passed=0
               fi
-              if [[ -z "$path" ]] && ! grep -Fq 'data-hero="water-r3"' "$temp"; then passed=0; fi
+              if [[ -z "$path" ]] && ! grep -Fq 'data-hero="water-r4"' "$temp"; then passed=0; fi
               rm -f "$temp"
             done
             if [[ "$passed" -eq 1 ]]; then ok=1; break; fi
@@ -156,7 +156,7 @@ jobs:
 
           for file in BluePeak_Verity_Water_Lite_Desktop.mp4 BluePeak_Verity_Water_Lite_Mobile.mp4; do
             temp=$(mktemp)
-            curl --fail --silent --show-error --location --retry 6 --retry-delay 3 --max-time 45 --output "$temp" "https://bluepeakverity.com/assets/${file}?v=water-r3"
+            curl --fail --silent --show-error --location --retry 6 --retry-delay 3 --max-time 45 --output "$temp" "https://bluepeakverity.com/assets/${file}?v=water-r4"
             cmp "$temp" "assets/$file"
             echo "Verified optimized live video $file ($(stat -c %s "$temp") bytes)"
             rm -f "$temp"

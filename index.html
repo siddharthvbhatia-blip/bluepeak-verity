@@ -51,6 +51,40 @@
     ]
   }
   </script>
+
+  <style id="bp-capacity-hero-v1">
+    /* Original BluePeak capacity illustration; no third-party artwork or motion assets. */
+    #top.hero{min-height: min(800px, 100svh);background:radial-gradient(ellipse at 77% 38%,#133654 0%,transparent 48%),linear-gradient(145deg,#06111f,#081c30 68%,#0c263e);}
+    #top .hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,62px)}
+    #top .hero-copy h1{font-size:clamp(43px,5.35vw,76px);line-height:1.07;letter-spacing:-.052em;margin-bottom:24px}
+    #top .hero-copy h1 span{display:block;color:#8deaf6;font-weight:690}
+    #top .hero-lead{font-size:clamp(16px,1.4vw,19px);max-width:590px}
+    #top .bp-capacity-scene{position:relative;min-width:0;margin:0;padding:clamp(18px,2.4vw,32px);border:1px solid rgba(153,209,234,.23);border-radius:24px;background:linear-gradient(145deg,rgba(10,30,49,.94),rgba(10,32,52,.74));box-shadow:0 30px 80px rgba(0,0,0,.23);overflow:hidden}
+    #top .bp-scene-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 18px}
+    #top .bp-scene-kicker{display:block;color:#8deaf6;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+    #top .bp-scene-title{display:block;color:#f6fbff;font-size:clamp(18px,2vw,26px);font-weight:750;letter-spacing:-.035em;line-height:1.2}
+    #top .bp-motion-toggle{flex:none;background:transparent;border:1px solid #52748a;color:#e0f0fa;border-radius:8px;padding:6px 10px;font-size:11px;line-height:1.4}
+    #top .bp-motion-toggle[hidden]{display:none}
+    #top .bp-capacity-art{width:100%;height:auto;display:block;overflow:visible}
+    #top .bp-flow-trace{stroke-dasharray:38 522;stroke-dashoffset:560;opacity:0;animation:bp-capacity-trace 4.6s linear 1}
+    #top .bp-flow-trace.b{animation-delay:.24s}
+    #top .bp-flow-trace.c{animation-delay:.48s}
+    #top .bp-peak-ring{transform-box:fill-box;transform-origin:center;animation:bp-capacity-ring 4.6s ease-out 1}
+    #top .bp-delivery-glow{animation:bp-capacity-ready 4.6s ease-in-out 1}
+    #top .bp-capacity-scene.is-motion-ready .bp-flow-trace,#top .bp-capacity-scene.is-motion-ready .bp-peak-ring,#top .bp-capacity-scene.is-motion-ready .bp-delivery-glow{animation-iteration-count:infinite}
+    #top .bp-capacity-scene.is-paused *{animation-play-state:paused!important}
+    @keyframes bp-capacity-trace{0%{stroke-dashoffset:560;opacity:0}12%{opacity:1}78%{opacity:1}94%,100%{stroke-dashoffset:0;opacity:0}}
+    @keyframes bp-capacity-ring{0%,24%{transform:scale(.72);opacity:.15}48%{opacity:.75}80%,100%{transform:scale(1.4);opacity:0}}
+    @keyframes bp-capacity-ready{0%,53%,100%{opacity:.35}77%{opacity:1}}
+    #top .bp-scene-labels{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px;padding-top:18px;border-top:1px solid rgba(153,209,234,.16)}
+    #top .bp-scene-labels div:last-child{text-align:right}
+    #top .bp-scene-labels strong{display:block;font-size:clamp(12px,1.3vw,15px);color:#e6f0f7;line-height:1.3}
+    #top .bp-scene-labels small{display:block;color:#a7bece;font-size:11px;line-height:1.45;margin-top:4px}
+    #top .bp-scene-caption{margin:14px 0 0;color:#98b1c2;font-size:11px;line-height:1.4}
+    @media(max-width:900px){#top.hero{min-height:auto}#top .hero-layout{grid-template-columns:1fr;gap:36px}#top .hero-copy h1{font-size:clamp(40px,7vw,65px)}#top .bp-capacity-scene{max-width:650px;width:100%}}
+    @media(max-width:480px){#top .hero-copy h1{font-size:clamp(35px,9.5vw,44px)}#top .bp-capacity-scene{padding:16px;border-radius:18px}#top .bp-scene-labels{gap:8px}#top .bp-scene-labels small{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){#top .bp-capacity-scene *{animation:none!important}#top .bp-flow-trace{opacity:0}#top .bp-motion-toggle{display:none!important}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -84,10 +118,10 @@
       <div class="container hero-layout">
         <div class="hero-copy" data-reveal>
           <p class="eyebrow"><span class="signal-dot" aria-hidden="true"></span>CA-led accounting delivery for US, UK &amp; Singapore firms</p>
-          <h1 id="hero-title">Accounting capacity built for <span>review, control and handoff.</span></h1>
-          <p class="hero-lead">BluePeak Verity provides reviewer-ready bookkeeping, reconciliations, month-end support and workpapers for accounting firms and growing businesses. Extend delivery capacity without adding permanent headcount or compromising reviewer control.</p>
+          <h1 id="hero-title">Grow your firm.<span>Not your headcount.</span></h1>
+          <p class="hero-lead">Hiring takes time. Your clients can’t wait. BluePeak Verity provides CA-led outsourced accounting support — bookkeeping, reconciliations, month-end close and reviewer-ready workpapers — so you can take on more work without the pressure of hiring for every new client.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Discuss a Pilot <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-primary" href="#contact">Discuss Your Capacity <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="#delegate">See What You Can Delegate</a>
           </div>
           <div class="hero-proof" aria-label="Credibility indicators">
@@ -98,56 +132,51 @@
           </div>
         </div>
 
-        <div class="control-stage" data-control-stage data-reveal aria-label="Illustrative BluePeak financial control workflow">
-          <div class="control-stage-glow" aria-hidden="true"></div>
-          <div class="control-console">
-            <div class="console-topbar">
-              <div>
-                <span class="console-kicker">BluePeak Financial Control Layer</span>
-                <strong>Illustrative close workflow</strong>
-              </div>
-              <span class="console-status"><i></i> Review path active</span>
-            </div>
-            <div class="workflow-rail" aria-label="Books to close workflow">
-              <div class="workflow-node complete"><span>01</span><strong>Books</strong><small>Prepared</small></div>
-              <div class="workflow-link"><i></i></div>
-              <div class="workflow-node complete"><span>02</span><strong>Reconcile</strong><small>Checked</small></div>
-              <div class="workflow-link"><i></i></div>
-              <div class="workflow-node active"><span>03</span><strong>Exceptions</strong><small>Isolated</small></div>
-              <div class="workflow-link"><i></i></div>
-              <div class="workflow-node"><span>04</span><strong>Review</strong><small>Queued</small></div>
-              <div class="workflow-link"><i></i></div>
-              <div class="workflow-node"><span>05</span><strong>Close</strong><small>Handoff</small></div>
-            </div>
-            <div class="console-body">
-              <div class="ledger-panel">
-                <div class="panel-heading"><span>Review pack</span><em>Illustrative only</em></div>
-                <div class="ledger-row"><span><i class="ok"></i>Cash &amp; bank</span><strong>Reconciled</strong></div>
-                <div class="ledger-row"><span><i class="ok"></i>Payables</span><strong>Schedule prepared</strong></div>
-                <div class="ledger-row"><span><i class="ok"></i>Fixed assets</span><strong>Movement checked</strong></div>
-                <div class="ledger-row exception"><span><i></i>Open items</span><strong>3 reviewer queries</strong></div>
-                <div class="ledger-row handoff"><span><i></i>Handoff</span><strong>Ready for review</strong></div>
-              </div>
-              <div class="signal-panel">
-                <div class="panel-heading"><span>Control signal</span><em>Generic sample</em></div>
-                <div class="signal-visual" aria-hidden="true">
-                  <svg viewBox="0 0 320 132" role="img">
-                    <defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5de4ff" stop-opacity=".32"/><stop offset="1" stop-color="#5de4ff" stop-opacity="0"/></linearGradient></defs>
-                    <path class="grid-line" d="M0 26H320M0 66H320M0 106H320"/>
-                    <path class="chart-fill" d="M0 108 C40 95,58 99,91 78 S148 88,176 54 S235 70,265 43 S300 48,320 24 L320 132 L0 132Z"/>
-                    <path class="chart-line" d="M0 108 C40 95,58 99,91 78 S148 88,176 54 S235 70,265 43 S300 48,320 24"/>
-                  </svg>
-                </div>
-                <div class="signal-metrics">
-                  <div><span>Source</span><strong>Traceable</strong></div>
-                  <div><span>Queries</span><strong>Consolidated</strong></div>
-                  <div><span>Review</span><strong>Visible</strong></div>
-                </div>
-              </div>
-            </div>
-            <div class="console-footer"><span><i></i>Source → Prepare → Reconcile → Isolate → Review → Handoff</span><em>Precision in Numbers. Excellence in Action.</em></div>
+
+        <figure class="bp-capacity-scene" id="bp-capacity-scene" aria-labelledby="bp-capacity-title" aria-describedby="bp-capacity-caption">
+          <figcaption class="bp-scene-head">
+            <div><span class="bp-scene-kicker">The BluePeak capacity bridge</span><strong class="bp-scene-title" id="bp-capacity-title">From workload to headroom.</strong></div>
+            <button class="bp-motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button>
+          </figcaption>
+          <svg class="bp-capacity-art" viewBox="0 0 600 340" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bp-flow-gradient" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#4b78a2"/><stop offset=".5" stop-color="#4bdcf2"/><stop offset="1" stop-color="#75e6c9"/></linearGradient>
+              <linearGradient id="bp-peak-fill" x1="300" y1="50" x2="300" y2="294" gradientUnits="userSpaceOnUse"><stop stop-color="#459de5" stop-opacity=".17"/><stop offset="1" stop-color="#459de5" stop-opacity="0"/></linearGradient>
+            </defs>
+            <path d="M32 60H568M32 120H568M32 180H568M32 240H568M32 300H568" stroke="#81aec9" stroke-opacity=".10" stroke-dasharray="3 7"/>
+            <path d="M110 270L270 69Q300 30 330 69L490 270Z" fill="url(#bp-peak-fill)" stroke="#4d9dd7" stroke-opacity=".33" stroke-width="1.5"/>
+            <path d="M150 270L277 103Q300 74 323 103L450 270M190 270L282 144Q300 120 318 144L410 270M231 270L290 192Q300 179 310 192L369 270" stroke="#76bddf" stroke-opacity=".20" stroke-width="1.5"/>
+            <g stroke="url(#bp-flow-gradient)" stroke-width="2.1" stroke-linecap="round">
+              <path d="M101 112C182 112 205 183 300 183S415 112 499 112" opacity=".64"/>
+              <path d="M101 170C183 170 213 183 300 183S416 170 499 170" opacity=".64"/>
+              <path d="M101 228C182 228 205 183 300 183S415 228 499 228" opacity=".64"/>
+            </g>
+            <g stroke="#b3f8ff" stroke-width="3.5" stroke-linecap="round" fill="none">
+              <path class="bp-flow-trace" pathLength="560" d="M101 112C182 112 205 183 300 183S415 112 499 112"/>
+              <path class="bp-flow-trace b" pathLength="560" d="M101 170C183 170 213 183 300 183S416 170 499 170"/>
+              <path class="bp-flow-trace c" pathLength="560" d="M101 228C182 228 205 183 300 183S415 228 499 228"/>
+            </g>
+            <g stroke="#718fa6" stroke-width="1.5" fill="#112c43">
+              <rect x="24" y="91" width="77" height="42" rx="9"/><rect x="24" y="149" width="77" height="42" rx="9"/><rect x="24" y="207" width="77" height="42" rx="9"/>
+            </g>
+            <g stroke="#a9bdcb" stroke-width="2" stroke-linecap="round"><path d="M37 104H74M37 115H58M37 162H74M37 173H58M37 220H74M37 231H58"/></g>
+            <g fill="#f4bd5e"><circle cx="86" cy="112" r="3.5"/><circle cx="86" cy="170" r="3.5"/><circle cx="86" cy="228" r="3.5"/></g>
+            <circle class="bp-peak-ring" cx="300" cy="183" r="37" stroke="#78e6f4" stroke-width="1.6" opacity=".3"/>
+            <circle cx="300" cy="183" r="28" fill="#0b263e" stroke="#74dbec" stroke-width="1.5"/>
+            <path d="M282 191L295 173L301 181L309 170L321 191" stroke="#a8f2fb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <g stroke="#62bfae" stroke-width="1.5" fill="#10383f"><rect x="499" y="91" width="77" height="42" rx="9"/><rect x="499" y="149" width="77" height="42" rx="9"/><rect x="499" y="207" width="77" height="42" rx="9"/></g>
+            <g stroke="#81d2c2" stroke-width="2" stroke-linecap="round"><path d="M512 104H548M512 115H533M512 162H548M512 173H533M512 220H548M512 231H533"/></g>
+            <g class="bp-delivery-glow" fill="#81ebce" opacity=".8"><circle cx="563" cy="112" r="7"/><circle cx="563" cy="170" r="7"/><circle cx="563" cy="228" r="7"/></g>
+            <g stroke="#0b3540" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M560 112L562 114L566 109M560 170L562 172L566 167M560 228L562 230L566 225"/></g>
+            <text x="300" y="298" fill="#b4dceb" text-anchor="middle" font-size="13" font-weight="700" font-family="system-ui,sans-serif" letter-spacing="2">BLUEPEAK VERITY</text>
+          </svg>
+          <div class="bp-scene-labels">
+            <div><strong>Hiring &amp; workload pressure</strong><small>New clients · tight deadlines · backlogs</small></div>
+            <div><strong>Flexible accounting capacity</strong><small>Prepared · reconciled · review-ready</small></div>
           </div>
-        </div>
+          <p class="bp-scene-caption" id="bp-capacity-caption">Illustrative workflow: BluePeak helps turn growing accounting workloads into structured delivery under your review.</p>
+        </figure>
+
       </div>
     </section>
 
@@ -433,5 +462,25 @@
     </div>
     <div class="container footer-bottom"><span>© 2026 BluePeak Verity. All rights reserved.</span><span>India-based accounting support. Not represented as a US CPA firm, UK chartered-accountancy practice or Singapore public accounting entity.</span></div>
   </footer>
+
+  <script>
+    (() => {
+      const scene = document.getElementById('bp-capacity-scene');
+      if (!scene) return;
+      const button = scene.querySelector('.bp-motion-toggle');
+      const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function syncMotion() {
+        button.hidden = preference.matches;
+        scene.classList.toggle('is-motion-ready', !preference.matches);
+      }
+      syncMotion();
+      if (preference.addEventListener) preference.addEventListener('change', syncMotion);
+      button.addEventListener('click', () => {
+        const paused = scene.classList.toggle('is-paused');
+        button.setAttribute('aria-pressed', String(paused));
+        button.textContent = paused ? 'Resume motion' : 'Pause motion';
+      });
+    })();
+  </script>
 </body>
 </html>

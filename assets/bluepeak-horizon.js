@@ -27,7 +27,7 @@ function draw(t){if(!W||!H)return;const phase=t*TAU/12,light=(1-Math.cos(phase))
  let cx=W*(.65+.025*Math.sin(phase)),cy=H*.22;let sun=ctx.createRadialGradient(cx,cy,0,cx,cy,H*.64);sun.addColorStop(0,rgb(WHITE,.98));sun.addColorStop(.18,rgb(ROSE,.24+light*.09));sun.addColorStop(.48,rgb(PALE,.38));sun.addColorStop(1,rgb(PALE,0));ctx.fillStyle=sun;ctx.fillRect(0,0,W,H);
  for(let i=0;i<layers.length;i++){const d=i/5;let shift=Math.sin(phase+i*.39)*W*(.012+.019*d);ctx.drawImage(layers[i],-W*.20+shift,0);
  if(i<5){const fog=ctx.createLinearGradient(0,H*(.34+i*.08),0,H*(.68+i*.05));fog.addColorStop(0,rgb(PALE,0));fog.addColorStop(.58,rgb(PALE,.13+.10*(1-d)));fog.addColorStop(1,rgb(PALE,0));ctx.fillStyle=fog;ctx.fillRect(0,0,W,H);
- ctx.save();ctx.globalAlpha=.48+.12*Math.sin(phase+i*.72);let f=mist[i%3],x=-W*.30+Math.sin(phase*.5+i)*W*.14;ctx.drawImage(f,x,H*(.30+i*.09),W*1.62,H*.28);ctx.restore();}
+ ctx.save();ctx.globalAlpha=.48+.12*Math.sin(phase+i*.72);let f=mist[i%3],x=-W*.30+Math.sin(phase+i)*W*.14;ctx.drawImage(f,x,H*(.30+i*.09),W*1.62,H*.28);ctx.restore();}
  }
  // Low valley haze gives the foreground a soft atmospheric edge.
  let lower=ctx.createLinearGradient(0,H*.72,0,H);lower.addColorStop(0,rgb(NAVY,0));lower.addColorStop(1,rgb(NAVY,.20));ctx.fillStyle=lower;ctx.fillRect(0,0,W,H);

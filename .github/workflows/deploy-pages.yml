@@ -32,6 +32,9 @@ jobs:
           done
           file assets/founder-original-attached.jpg assets/pooja-manawat.jpg
 
+      - name: Browser smoke checks (portraits, layout, navigation, animation and enquiry)
+        run: python3 scripts/browser-smoke.py
+
   deploy:
     environment:
       name: github-pages

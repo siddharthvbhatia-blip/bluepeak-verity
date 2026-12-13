@@ -21,6 +21,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Assemble and verify uploaded water hero assets
+        run: bash scripts/assemble-water-hero.sh
+
       - name: Validate shared design, syntax and internal links
         run: |
           set -euo pipefail
@@ -53,8 +56,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Assemble and verify uploaded water hero assets
+        run: bash scripts/assemble-water-hero.sh
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+
+      - name: Exclude transfer-only chunks from public deployment
+        run: rm -rf .hero-transfer
 
       - name: Upload static site
         uses: actions/upload-pages-artifact@v4
@@ -90,7 +99,7 @@ jobs:
               if ! curl --fail --silent --show-error --location --max-time 30 --output "$temp" "https://bluepeakverity.com/${path}?verify=${GITHUB_SHA}-${attempt}" || ! grep -Fq 'data-design="20261213-horizon-r1"' "$temp"; then
                 passed=0
               fi
-              if [[ -z "$path" ]] && ! grep -Fq 'data-hero="precision-r1"' "$temp"; then passed=0; fi
+              if [[ -z "$path" ]] && ! grep -Fq 'data-hero="water-r2"' "$temp"; then passed=0; fi
               rm -f "$temp"
             done
             if [[ "$passed" -eq 1 ]]; then ok=1; break; fi
@@ -124,6 +133,22 @@ jobs:
           test "$(git hash-object "$temp")" = "7e7d83e42f118b0e27ec326c1a8bb53ea812cf24"
           rm -f "$temp"
           echo "Verified live assets/BluePeak_Verity_Hero_Mobile_Poster.webp"
+
+          temp=$(mktemp)
+          curl --fail --silent --show-error --location --retry 6 --retry-delay 3 --max-time 60 --output "$temp" "https://bluepeakverity.com/assets/BluePeak_Verity_Water_Hero.mp4?v=water-r2"
+          echo "06a7656f583ebfc55e47d4462acf37d16c64b3d2e05e271de50f385d01519ad0  $temp" | sha256sum -c -
+          rm -f "$temp"
+          echo "Verified uploaded live asset BluePeak_Verity_Water_Hero.mp4"
+          temp=$(mktemp)
+          curl --fail --silent --show-error --location --retry 6 --retry-delay 3 --max-time 60 --output "$temp" "https://bluepeakverity.com/assets/BluePeak_Verity_Water_Mobile.mp4?v=water-r2"
+          echo "0a3ff1110f0753c2c99b3f1c05390a554e3e48fcecd6111ca2be744d8d503d40  $temp" | sha256sum -c -
+          rm -f "$temp"
+          echo "Verified uploaded live asset BluePeak_Verity_Water_Mobile.mp4"
+          temp=$(mktemp)
+          curl --fail --silent --show-error --location --retry 6 --retry-delay 3 --max-time 60 --output "$temp" "https://bluepeakverity.com/assets/BluePeak_Verity_Water_Poster.webp?v=water-r2"
+          echo "d455d21bfd5612727558fd775a637fc204c0f0743d8e1476450ea527ffb3233a  $temp" | sha256sum -c -
+          rm -f "$temp"
+          echo "Verified uploaded live asset BluePeak_Verity_Water_Poster.webp"
 
       - name: Notify IndexNow of public URLs
         shell: bash

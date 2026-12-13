@@ -36,3 +36,9 @@ body .bp-ripple-hero .bp-ripple-media video,body .bp-ripple-hero .bp-ripple-medi
 body .bp-ripple-hero .bp-ripple-pause{background:rgba(13,34,55,.88);color:var(--on-ink);border-color:rgba(255,255,255,.48)}
 @media(max-width:820px){body .bp-ripple-hero{min-height:clamp(600px,82svh,780px);padding:80px 0!important}body .bp-ripple-hero .hero-copy{width:calc(100% - 36px)}body .bp-ripple-hero h1{font-size:clamp(36px,8.5vw,60px)}body .bp-ripple-hero .bp-ripple-media::after{background:linear-gradient(180deg,rgba(13,34,55,.92),rgba(13,34,55,.72) 55%,rgba(13,34,55,.65) 80%,rgba(13,34,55,.9))}}
 @media(max-width:460px){body .bp-ripple-hero h1{font-size:clamp(32px,8.4vw,40px)}body .bp-ripple-hero .hero-copy{width:calc(100% - 30px)}}
+
+/* Water footage is already navy-graded; keep the actual splash visible. */
+body .bp-ripple-hero .bp-ripple-media::after{background:linear-gradient(180deg,rgba(13,34,55,.38),rgba(13,34,55,.48) 44%,rgba(13,34,55,.35) 70%,rgba(13,34,55,.58))}
+body .bp-ripple-hero .bp-ripple-media video,body .bp-ripple-hero .bp-ripple-media picture img{filter:none}
+body .bp-ripple-hero .lead,body .bp-ripple-hero .hero-benefits,body .bp-ripple-hero .eyebrow{text-shadow:0 2px 8px #071624,0 0 18px #071624}
+@media(max-width:820px){body .bp-ripple-hero .bp-ripple-media::after{background:linear-gradient(180deg,rgba(13,34,55,.55),rgba(13,34,55,.55) 55%,rgba(13,34,55,.38) 85%,rgba(13,34,55,.62))}}

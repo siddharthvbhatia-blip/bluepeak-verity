@@ -2,7 +2,7 @@
 import functools, http.server, pathlib, shutil, threading
 from playwright.sync_api import sync_playwright
 root=pathlib.Path.cwd()
-new_hero=all((root/'assets'/f).is_file() for f in ('BluePeak_Verity_Water_Hero.mp4','BluePeak_Verity_Water_Mobile.mp4','BluePeak_Verity_Water_Poster.webp'))
+assert all((root/'assets'/f).is_file() for f in ('BluePeak_Verity_Water_Hero.mp4','BluePeak_Verity_Water_Mobile.mp4','BluePeak_Verity_Water_Poster.webp'))
 browser=next((shutil.which(n) for n in ('google-chrome','google-chrome-stable','chromium','chromium-browser') if shutil.which(n)),None)
 if not browser:raise SystemExit('Browser unavailable')
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -27,7 +27,8 @@ with sync_playwright() as pw:
     except Exception:
      print(p.locator('video').evaluate("(v)=>({src:v.currentSrc,ready:v.readyState,paused:v.paused,time:v.currentTime,error:v.error?.message})"),flush=True);raise
     q=p.locator('video').evaluate("(v)=>({width:v.videoWidth,height:v.videoHeight,duration:v.duration,loop:v.loop,muted:v.muted,inline:v.playsInline})")
-    assert q['width']==(720 if w<=820 else 1920) and abs(q['duration']-(15 if new_hero else 14))<.2 and q['loop'] and q['muted'] and q['inline'],q
+    assert q['width']==(720 if w<=820 else 1920) and abs(q['duration']-15)<.2 and q['loop'] and q['muted'] and q['inline'],q
+    assert p.locator('video').evaluate("v=>v.currentSrc.includes('BluePeak_Verity_Water_')"),'Wrong video source'
     p.locator('.bp-ripple-pause').click();assert p.locator('video').evaluate('(v)=>v.paused')
     p.locator('.bp-ripple-pause').click();p.wait_for_function("()=>!document.querySelector('video').paused")
     p.evaluate('window.scrollTo(0,0)')

@@ -50,6 +50,7 @@ with sync_playwright() as pw:
    if path=='about.html':
     assert p.locator('#founder .leadership-bio').count()==9
     assert p.locator('#hunny-badlani .role').inner_text()=='Senior Strategic Advisor'
+    assert p.locator('#hunny-badlani a[href="https://www.linkedin.com/in/cahunnybadlani/"]').is_visible()
   assert not errors,errors
   print(f'PASS {path} {w}x{h} reduced={reduce}',flush=True);p.close()
  # Emulate a constrained mobile network and verify foreground controls remain responsive.

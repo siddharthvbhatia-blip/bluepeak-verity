@@ -204,6 +204,15 @@ jobs:
           rm -f "$temp"
           curl --fail --silent --show-error --location --max-time 30 "https://bluepeakverity.com/assets/leadership.css?v=20261214-team-r1" -o /dev/null
 
+      - name: Verify Hunny Badlani LinkedIn profile link
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp=$(mktemp)
+          curl --fail --silent --show-error --location --retry 6 --retry-delay 3 --max-time 45 "https://bluepeakverity.com/about.html?v=20261214-hunny-linkedin-r1" -o "$temp"
+          grep -Fq 'href="https://www.linkedin.com/in/cahunnybadlani/"' "$temp"
+          rm -f "$temp"
+
       - name: Notify IndexNow of public URLs
         shell: bash
         run: |

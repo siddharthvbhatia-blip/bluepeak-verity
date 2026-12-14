@@ -175,6 +175,18 @@ jobs:
             echo "Verified public business email: $path"
           done
 
+      - name: Verify official LinkedIn company link on public pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in index.html services.html pricing.html about.html singapore-accounting-firms.html xero-certified.html privacy.html terms.html 404.html; do
+            temp=$(mktemp)
+            curl --fail --silent --show-error --location --retry 6 --retry-delay 3 --max-time 45 "https://bluepeakverity.com/${path}?v=20261214-linkedin-r1" -o "$temp"
+            grep -Fq 'href="https://www.linkedin.com/company/bluepeak-verity/"' "$temp"
+            rm -f "$temp"
+            echo "Verified LinkedIn company page link: $path"
+          done
+
       - name: Notify IndexNow of public URLs
         shell: bash
         run: |

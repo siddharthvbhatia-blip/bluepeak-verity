@@ -37,3 +37,9 @@ for path in ('index.html','privacy.html','terms.html','assets/bluepeak-site.js')
  content=(root/path).read_text()
  assert 'info@bluepeakverity.com' in content, path
  assert 'siddharth.v.bhatia@gmail.com' not in content, path
+
+# The official organization profile must be present in the shared footer.
+for path in pages:
+ content=(root/path).read_text()
+ assert 'href="https://www.linkedin.com/company/bluepeak-verity/"' in content, path
+assert '"sameAs":["https://www.linkedin.com/company/bluepeak-verity/"]' in (root/'index.html').read_text()

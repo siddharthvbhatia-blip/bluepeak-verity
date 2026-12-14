@@ -12,7 +12,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/'
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=browser,headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required'])
- cases=[(1440,900,'index.html',False),(360,800,'index.html',False),(390,844,'index.html',False),(430,932,'index.html',False),(768,1024,'index.html',False),(2560,1080,'index.html',False),(390,844,'index.html',True),(1440,900,'pricing.html',False),(390,844,'pricing.html',False),(1440,900,'about.html',False)]
+ cases=[(1440,900,'index.html',False),(360,800,'index.html',False),(390,844,'index.html',False),(430,932,'index.html',False),(768,1024,'index.html',False),(2560,1080,'index.html',False),(390,844,'index.html',True),(1440,900,'pricing.html',False),(390,844,'pricing.html',False),(1440,900,'about.html',False),(390,844,'about.html',False)]
  for w,h,path,reduce in cases:
   p=b.new_page(viewport={'width':w,'height':h},reduced_motion='reduce' if reduce else 'no-preference')
   errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
@@ -43,6 +43,13 @@ with sync_playwright() as pw:
   assert p.evaluate("()=>document.documentElement.scrollWidth<=innerWidth+2"),'Horizontal overflow'
   assert p.evaluate("()=>[...document.images].every(i=>i.naturalWidth>0)"),'Broken image'
   assert p.evaluate("()=>getComputedStyle(document.documentElement).getPropertyValue('--navy').trim()==='#0B2F5B'")
+  if path in ('index.html','about.html'):
+   assert p.locator('#founder .person').count()==3
+   assert p.locator('#founder img').count()==3
+   assert p.locator('#founder img').evaluate_all("(imgs)=>imgs.every(i=>i.naturalWidth>0)")
+   if path=='about.html':
+    assert p.locator('#founder .leadership-bio').count()==9
+    assert p.locator('#hunny-badlani .role').inner_text()=='Senior Strategic Advisor'
   assert not errors,errors
   print(f'PASS {path} {w}x{h} reduced={reduce}',flush=True);p.close()
  # Emulate a constrained mobile network and verify foreground controls remain responsive.

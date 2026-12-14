@@ -187,6 +187,23 @@ jobs:
             echo "Verified LinkedIn company page link: $path"
           done
 
+      - name: Verify published leadership profiles and original portrait
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in index.html about.html; do
+            temp=$(mktemp)
+            curl --fail --silent --show-error --location --retry 6 --retry-delay 3 --max-time 45 "https://bluepeakverity.com/${path}?v=20261214-team-r1" -o "$temp"
+            grep -Fq 'data-team="20261214-team-r1"' "$temp"
+            for role in 'Founder and CEO' 'Chief Finance Lead' 'Senior Strategic Advisor' 'CA. Hunny Badlani'; do grep -Fq "$role" "$temp"; done
+            rm -f "$temp"
+          done
+          temp=$(mktemp)
+          curl --fail --silent --show-error --location --retry 6 --retry-delay 3 --max-time 45 "https://bluepeakverity.com/assets/hunny-badlani.webp?v=20261214-team-r1" -o "$temp"
+          echo "371c8c04d20f7586807dc2c1f5c2efe5272ae2eec42136f6098768efad64bd19  $temp" | sha256sum -c -
+          rm -f "$temp"
+          curl --fail --silent --show-error --location --max-time 30 "https://bluepeakverity.com/assets/leadership.css?v=20261214-team-r1" -o /dev/null
+
       - name: Notify IndexNow of public URLs
         shell: bash
         run: |

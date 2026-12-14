@@ -43,3 +43,11 @@ for path in pages:
  content=(root/path).read_text()
  assert 'href="https://www.linkedin.com/company/bluepeak-verity/"' in content, path
 assert '"sameAs":["https://www.linkedin.com/company/bluepeak-verity/"]' in (root/'index.html').read_text()
+
+# Validate the three published leadership profiles and original uploaded photograph.
+import hashlib
+assert hashlib.sha256((root/'assets/hunny-badlani.webp').read_bytes()).hexdigest() == '371c8c04d20f7586807dc2c1f5c2efe5272ae2eec42136f6098768efad64bd19'
+for path in ('index.html','about.html'):
+ content=(root/path).read_text()
+ for name, role in [('CA. Siddharth Bhatia','Founder and CEO'),('CA. Pooja Manavat','Chief Finance Lead'),('CA. Hunny Badlani','Senior Strategic Advisor')]:
+  assert name in content and role in content, (path,name)

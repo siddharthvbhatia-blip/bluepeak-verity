@@ -45,6 +45,12 @@ with sync_playwright() as pw:
   assert p.evaluate("()=>getComputedStyle(document.documentElement).getPropertyValue('--navy').trim()==='#0B2F5B'")
   if path in ('index.html','about.html'):
    assert p.locator('#founder .person').count()==3
+   assert p.locator('main article.person').count()==3, 'Duplicate leadership cards'
+   for profile in ["https://www.linkedin.com/in/ca-siddharth-bhatia","https://www.linkedin.com/in/ca-pooja-manavat-526170137/","https://www.linkedin.com/in/cahunnybadlani/"]:
+    link=p.locator('#founder a[href="'+profile+'"]')
+    assert link.count()==1 and link.is_visible() and link.get_attribute('target')=='_blank', profile
+   if path=='index.html':
+    assert p.locator('#founder .leadership-card').evaluate_all("(cards)=>cards.every(c=>getComputedStyle(c).display==='flex'&&getComputedStyle(c).flexDirection==='column')"), 'Portrait cards must remain vertical'
    assert p.locator('#founder img').count()==3
    assert p.locator('#founder img').evaluate_all("(imgs)=>imgs.every(i=>i.naturalWidth>0)")
    if path=='about.html':

@@ -20,7 +20,7 @@ with sync_playwright() as pw:
   if path=='index.html':
    assert p.locator('#hero-title').is_visible()
    assert p.locator('.hero .button.primary').is_visible()
-  p.evaluate('''async()=>{await Promise.all([...document.images].map(i=>i.decode().catch(()=>null)))}''')
+  p.evaluate('''async()=>{const images=[...document.images];images.forEach(i=>i.loading='eager');await Promise.all(images.map(i=>i.decode().catch(()=>null)))}''')
   if path=='index.html':
    if reduce:
     p.wait_for_timeout(250)

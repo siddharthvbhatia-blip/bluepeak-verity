@@ -31,3 +31,9 @@ for path in ['index.html','services.html','pricing.html','about.html','singapore
  if 'assets/bluepeak-horizon.css?' not in text or 'assets/script.js' in text:errors.append(f'{path}: design inconsistency')
 if errors:sys.exit('\n'.join(errors))
 print('Shared design, local assets and anchors verified.')
+
+# Ensure the public contact address and enquiry handler agree.
+for path in ('index.html','privacy.html','terms.html','assets/bluepeak-site.js'):
+ content=(root/path).read_text()
+ assert 'info@bluepeakverity.com' in content, path
+ assert 'siddharth.v.bhatia@gmail.com' not in content, path

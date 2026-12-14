@@ -162,6 +162,19 @@ jobs:
             rm -f "$temp"
           done
 
+      - name: Verify public business email
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in index.html privacy.html terms.html assets/bluepeak-site.js; do
+            temp=$(mktemp)
+            curl --fail --silent --show-error --location --retry 6 --retry-delay 3 --max-time 45 "https://bluepeakverity.com/${path}?v=20261214-contact-r1" -o "$temp"
+            grep -Fq 'info@bluepeakverity.com' "$temp"
+            if grep -Fq 'siddharth.v.bhatia@gmail.com' "$temp"; then exit 1; fi
+            rm -f "$temp"
+            echo "Verified public business email: $path"
+          done
+
       - name: Notify IndexNow of public URLs
         shell: bash
         run: |
